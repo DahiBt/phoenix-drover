@@ -1,0 +1,25 @@
+# Phoenix Drover
+# Copy this file to drover.ini next to phoenix-drover.dll (the installer does that
+# once, and will not overwrite an existing drover.ini).
+
+# Empty, or the word direct: no TCP proxy. The voice UDP decoy still runs.
+# http:// sends an HTTP CONNECT. socks5:// and socks5h:// do a SOCKS5 handshake.
+# The connection to the proxy itself is not TLS, so https:// is rejected.
+# Put an explicit port on the URL. Encode @ : and % in the user or password.
+# proxy = http://user:p%40ss@proxy.example:8080
+# proxy = socks5://proxy.example:1080
+proxy =
+
+# Send 0x00 and 0x01 (and drover-packet.bin, if that file is present) before
+# Phoenix's 74-byte voice IP-discovery request.
+udp_decoy = true
+
+# Extra wait after the decoys, on the thread that is sending. Leave this at 0.
+# Values above 500 are capped.
+udp_delay_ms = 0
+
+# How long a proxied TCP handshake may take.
+handshake_timeout_ms = 20000
+
+# info, or debug (debug also logs the first few UDP payload headers).
+log = info
